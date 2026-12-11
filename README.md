@@ -63,7 +63,4 @@ SEW is developed alongside three research manuscripts. None has been accepted fo
   A Statistical Framework for Chemical Technosignatures.* Submitted to Pramana;
   rejected after external peer review.
   https://doi.org/10.5281/zenodo.22736105
-  Index (CAI).* https://doi.org/10.5281/zenodo.21332939
-- **Paper III:** *The Chemical Improbability Principle and the Silence Threshold:
-  A Statistical Framework for Chemical Technosignatures.*
-  https://doi.org/10.5281/zenodo.22736105
+  
