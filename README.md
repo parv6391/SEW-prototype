@@ -50,13 +50,19 @@ being added, and existing outputs will not change without a recorded reason.
 
 ## Research Foundation
 
-SEW is developed alongside three research manuscripts. They are preprints,
-not peer-reviewed publications.
+SEW is developed alongside three research manuscripts. None has been accepted for publication. They are available as preprints.
 
 - **Paper I:** *Beyond Kardashev: A Multidimensional Framework for Civilizational
   Advancement Integrating Energy, Information, Entropy with Adaptive SETI
-  Applications.* https://doi.org/10.5281/zenodo.19862639
+  Applications.* Submitted to Pramana; editorial decline.
+  https://doi.org/10.5281/zenodo.19862639
 - **Paper II:** *Chemical Over-Optimization Hypothesis and the Chemical Anomaly
+  Index (CAI).* Submitted to Pramana; rejected after external peer review.
+  https://doi.org/10.5281/zenodo.21332939
+- **Paper III:** *The Chemical Improbability Principle and the Silence Threshold:
+  A Statistical Framework for Chemical Technosignatures.* Submitted to Pramana;
+  rejected after external peer review.
+  https://doi.org/10.5281/zenodo.22736105
   Index (CAI).* https://doi.org/10.5281/zenodo.21332939
 - **Paper III:** *The Chemical Improbability Principle and the Silence Threshold:
   A Statistical Framework for Chemical Technosignatures.*
