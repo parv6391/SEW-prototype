@@ -65,7 +65,12 @@ section.innerHTML = `
       <span id="sew-account-provider"></span>
     </p>
 
-    <div class="sew-account-grid">
+    <p><strong>Username:</strong> <span id="sew-account-username"></span></p>
+    <p><strong>Client ticket ID:</strong> <span id="sew-client-ticket-id"></span></p>
+    <p><strong>Session ID:</strong> <span id="sew-session-id"></span></p>
+    <p><strong>Reference ID:</strong> <span id="sew-reference-id"></span></p>
+
+    <div class="sew-account-grid">   
 
       <article class="sew-account-card">
         <h3>Saved Runs</h3>
@@ -125,9 +130,20 @@ const accountEmail =
 const accountProvider =
   document.getElementById("sew-account-provider");
 
+const accountUsername =
+  document.getElementById("sew-account-username");
+
+const clientTicketIdElement =
+  document.getElementById("sew-client-ticket-id");
+
+const sessionIdElement =
+  document.getElementById("sew-session-id");
+
+const referenceIdElement =
+  document.getElementById("sew-reference-id");
+
 const accountControls =
   document.getElementById("sew-account-controls");
-
 // ============================================
 // STYLING
 // ============================================
@@ -331,6 +347,48 @@ async function signIn(provider) {
 // SIGNED-IN INTERFACE
 // ============================================
 
+function decodeJwtPayload(token) {
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return {};
+
+    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+
+    return JSON.parse(decodeURIComponent(
+      atob(base64).split("").map(char =>
+        "%" + char.charCodeAt(0).toString(16).padStart(2, "0")
+      ).join("")
+    ));
+  } catch (error) {
+    console.warn("Could not read session claims:", error);
+    return {};
+  }
+}
+
+function getClientTicketId(sessionId) {
+  const key = "sew.clientTicket." + (sessionId || "current");
+  let ticket = sessionStorage.getItem(key);
+
+  if (!ticket) {
+    ticket = "SEW-" + crypto.randomUUID().toUpperCase();
+    sessionStorage.setItem(key, ticket);
+  }
+
+  return ticket;
+}
+
+function getDisplayUsername(user) {
+  const metadata = user.user_metadata || {};
+
+  return metadata.user_name ||
+    metadata.preferred_username ||
+    metadata.full_name ||
+    metadata.name ||
+    metadata.login ||
+    (user.email ? user.email.split("@")[0] : "") ||
+    "Username unavailable";
+}
+
 function renderSignedIn(session) {
   if (!session?.user) {
     renderSignedOut();
@@ -344,18 +402,27 @@ function renderSignedIn(session) {
     user.identities?.[0]?.provider ||
     "Unknown";
 
+  const claims = decodeJwtPayload(session.access_token);
+  const sessionId = claims.session_id || "Unavailable";
+
   actionsElement.replaceChildren();
   accountControls.replaceChildren();
 
-  statusElement.textContent =
-    "Signed in successfully.";
+  statusElement.textContent = "Signed in successfully.";
 
-  accountEmail.textContent =
-    user.email || "Email unavailable";
+  accountEmail.textContent = user.email || "Email unavailable";
 
   accountProvider.textContent =
-    provider.charAt(0).toUpperCase() +
-    provider.slice(1);
+    provider.charAt(0).toUpperCase() + provider.slice(1);
+
+  accountUsername.textContent = getDisplayUsername(user);
+
+  clientTicketIdElement.textContent =
+    getClientTicketId(sessionId);
+
+  sessionIdElement.textContent = sessionId;
+
+  referenceIdElement.textContent = user.id || "Unavailable";
 
   accountPanel.hidden = false;
 
